@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Document</title>
+</head>
+
+<body class="bg-zinc-900">
+    <section class="main ">
+        <a href="/" class="text-blue-500 px-5">← Go back to main page</a>
+        <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto lg:py-0 mt-20">
+            <div
+                class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+                <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+                    <h1
+                        class="text-xl text-center font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+                        Edit Your Note Title
+                    </h1>
+                    <form class="space-y-4 md:space-y-6" action="/edit" method="post">
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                name="previous">Previous
+                                Title</label>
+                            <input type="text" name="previous"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                required="" value="<%= filename%>">
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" name="new">New
+                                Title</label>
+                            <input type="text" name="new" placeholder="New title goes here..."
+                                class="bg-gray-50 border border-gray-300 text-gray-900 resize-none rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                required="">
+
+                        </div>
+                        <input type="submit" class="mt-3 bg-yellow-900 rounded-lg p-2 w-full text-white"
+                            value="Update Title">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- <div class="main min-h-screen text-white">
+        <a href="/" class="text-blue-500 px-5">Go back to main page</a>
+        <div class="form p-10 text-white">
+            <form action="/edit" method="post">
+                <input class="block w-1/4 rounded-md px-5 py-3 text-zinc-500 bg-zinc-800" type="text" value="<%= filename%>"
+                    name="previous">
+                <input class="block w-1/4 rounded-md px-5 py-3 bg-zinc-800 mt-3" type="text" name="new"
+                    placeholder=" Write new name here">
+                <input type="submit" class="mt-3 bg-yellow-900 rounded-lg p-2" value="Update Name">
+            </form>
+        </div>
+    </div> -->
+</body>
+
+</html>

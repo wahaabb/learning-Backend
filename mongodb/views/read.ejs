@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="p-10 flex flex-wrap gap-3">
+    <% users.forEach(function(users){ %>
+
+        <div class=" max-w-sm w-75 bg-white rounded-xl shadow-md overflow-hidden border ">
+    <!-- Image -->
+    <div class="h-48 bg-gray-300">
+        <img src="<%= users.image %>" alt="Image"
+             class="w-full h-full object-cover">
+    </div>
+
+    <!-- Text + Actions -->
+    <div class="p-4">
+        <h3 class="text-lg font-semibold text-gray-800"><%= users.name %></h3>
+        <p class="text-gray-600 text-sm mt-1">
+           <%= users.email %>
+        </p>
+        <div class="flex items-center justify-end space-x-6 mt-4">
+            <a href="/edit/<%= users._id %>" class="text-blue-600 text-sm hover:underline">Edit</a>
+            <a href="/delete/<%= users._id %>" class="text-red-600 text-sm hover:underline">Delete</a>
+        </div>
+    </div>
+</div>
+
+   
+   <% }) %>
+
+     </div>
+   
+</body>
+
+</html>

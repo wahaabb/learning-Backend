@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="mt-10 p-10 items-center w-full h-screen">
+        <form class="max-w-sm mx-auto" action="/create" method="post">
+            <div class="mb-5">
+                <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Your Name</label>
+                <input type="text" name="name"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                    placeholder="your name" required />
+            </div>
+             <div class="mb-5">
+                <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Your email</label>
+                <input type="email"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                    placeholder="email" name="email" required />
+            </div>
+            <div class="mb-5">
+                <label for="password" class="block mb-2.5 text-sm font-medium text-heading">Your Image URL</label>
+                <input type="text" name="image"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                    placeholder="image url" required />
+            </div>
+            
+            <button type="submit"
+                class="text-white bg-zinc-800 box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Submit</button>
+        </form>
+    </div>
+</body>
+
+</html>
