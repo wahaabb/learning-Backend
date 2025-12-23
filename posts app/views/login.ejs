@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 transform transition-all hover:scale-[1.01] duration-300">
+            <div class="text-center mb-6">
+                <div class="inline-block p-2 bg-slate-900 rounded-full mb-3">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-1">Welcome Back</h2>
+                <p class="text-gray-600 text-sm">Sign in to continue</p>
+            </div>
+
+            <form id="form-container" action="/login" method="post">
+                <div class="space-y-3">
+                    <div class="relative">
+                        <input type="email" id="email" name="email" placeholder="Email Address"
+                            class="w-full px-4 py-2.5 bg-gray-50 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-slate-900 focus:bg-white transition-all duration-300 peer placeholder-transparent">
+                        <label for="email"
+                            class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2.5 peer-focus:-top-2.5 peer-focus:text-slate-900 peer-focus:text-sm">Email
+                            Address</label>
+                    </div>
+
+                    <div class="relative">
+                        <input type="password" name="password" id="password" placeholder="Password"
+                            class="w-full px-4 py-2.5 bg-gray-50 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-slate-900 focus:bg-white transition-all duration-300 peer placeholder-transparent">
+                        <label for="password"
+                            class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2.5 peer-focus:-top-2.5 peer-focus:text-slate-900 peer-focus:text-sm">Password</label>
+                        <button type="button" onclick="togglePassword()"
+                            class="absolute right-4 top-3 text-gray-500 hover:text-gray-700">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <input type="submit" value="Sign in"
+                        class="w-full bg-slate-900 text-white py-2.5 rounded-lg font-semibold shadow-lg hover:bg-slate-800 transform hover:-translate-y-0.5 transition-all duration-300 mt-4">
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="text-gray-600 text-sm">Don't have an account?
+                        <a href="/" class="text-slate-900 font-semibold hover:text-slate-700 transition-colors">Sign
+                            Up</a>
+                    </p>
+                </div>
+            </form>
+
+            <div id="success-message" class="hidden text-center">
+                <div class="inline-block p-3 bg-green-100 rounded-full mb-3">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Login Successful!</h3>
+                <p class="text-gray-600 text-sm mb-3">Welcome back! Redirecting...</p>
+            </div>
+        </div>
+
+        <p class="text-center text-white/80 text-xs mt-3">
+            Secure login powered by your app
+        </p>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            const icon = document.getElementById('eye-icon');
+
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>';
+            } else {
+                pwd.type = 'password';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>';
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Show success message
+            document.getElementById('form-container').classList.add('hidden');
+            document.getElementById('success-message').classList.remove('hidden');
+
+            // Log form data (in real app, send to server)
+            console.log('Login Data:', { email, password });
+
+            // Simulate redirect after 2 seconds
+            setTimeout(() => {
+                console.log('Redirecting to dashboard...');
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

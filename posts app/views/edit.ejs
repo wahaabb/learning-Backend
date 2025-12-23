@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+     <!-- Top Navigation Buttons -->
+    <!-- Go Back Button - Fixed to top left corner -->
+    <div class="fixed top-4 left-4 z-50">
+        <a href="/profile" onclick="handleGoBack()" 
+            class="flex items-center space-x-2 bg-white text-slate-900 px-4 py-2 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span>Go Back</span>
+        </a>
+    </div>
+
+    <!-- Logout Button - Fixed to top right corner -->
+    <div class="fixed top-4 right-4 z-50">
+        <a href="/logout" onclick="handleLogout()" 
+            class="flex items-center space-x-2 bg-white text-slate-900 px-4 py-2 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <div class="w-full max-w-2xl">
+
+        <!-- Edit Post Form -->
+        <form action="/update/<%= post._id %>" method="post" class="bg-white rounded-2xl shadow-2xl p-6">
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-gray-800 mb-1">Edit Post</h2>
+                <p class="text-gray-600 text-sm">Make changes to your post</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="relative">
+                    <textarea id="edit-content" rows="8" name="content"
+                        class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-slate-900 focus:bg-white transition-all duration-300 resize-none peer placeholder-transparent"><%= post.content %></textarea>
+                    <label for="edit-content"
+                        class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-2.5 peer-focus:text-slate-900 peer-focus:text-sm">Edit
+                        your post content...</label>
+                </div>
+
+                <div class="flex space-x-3">
+                    <input type="submit" value="Save Changes" onclick="handleSave()"
+                        class="flex-1 bg-slate-900 text-white py-2.5 rounded-lg font-semibold shadow-lg hover:bg-slate-800 transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer">
+
+                    <button type="button" onclick="handleCancel()"
+                        class="flex-1 bg-gray-200 text-gray-700 py-2.5 rounded-lg font-semibold hover:bg-gray-300 transition-all duration-300">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </form>
+
+
+    </div>
+
+    <script>
+        // Update preview as user types
+        const textarea = document.getElementById('edit-content');
+        const preview = document.getElementById('preview-text');
+
+        textarea.addEventListener('input', function () {
+            preview.textContent = this.value || 'Your post content will appear here...';
+        });
+
+        function handleSave() {
+            const content = document.getElementById('edit-content').value;
+
+            if (!content.trim()) {
+                alert('Post content cannot be empty');
+                return;
+            }
+
+            // Log updated content (in real app, send to server)
+            console.log('Updated Post Content:', content);
+
+            alert('Post updated successfully!');
+
+            // Redirect or go back (in real app)
+            // window.history.back();
+        }
+
+        function handleCancel() {
+            if (confirm('Are you sure? Any unsaved changes will be lost.')) {
+                // Redirect or go back (in real app)
+                console.log('Edit cancelled');
+                // window.history.back();
+            }
+        }
+    </script>
+</body>
+
+</html>
